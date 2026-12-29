@@ -7,6 +7,8 @@ const round = (n) => +n.toFixed(4);
 const FLOOR = 96 / 255;
 const lift = (value) => FLOOR + (1 - FLOOR) * value;
 const channel = (value) => Math.round(lift(value) * 255);
+/** Written as a style, because a `rect { fill: red }` inside the picture would win over an attribute. */
+const paint = (fill) => `style="fill:${fill};stroke:none;opacity:1"`;
 /** The order in which the squares of a 4x4 cell turn on (Bayer, 1973). */
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 /** A tile whose green says how much light each spot needs before it turns on. */
@@ -14,13 +16,13 @@ function tile(pattern, size, id) {
     const open = (side) => `<pattern id="${id}-tile" width="${side}" height="${side}" patternUnits="userSpaceOnUse">`;
     if (pattern === 'bayer') {
         const squares = BAYER.map((order, i) => `<rect x="${round((i % 4) * size)}" y="${round(Math.floor(i / 4) * size)}" width="${size}" height="${size}"` +
-            ` fill="rgb(0,${channel((order + 0.5) / 16)},0)"/>`);
+            ` ${paint(`rgb(0,${channel((order + 0.5) / 16)},0)`)}/>`);
         return `${open(size * 4)}<g shape-rendering="crispEdges">${squares.join('')}</g></pattern>`;
     }
     const middle = round(size / 2);
-    return (`<radialGradient id="${id}-dot"><stop stop-color="rgb(0,${channel(0)},0)"/><stop offset="1" stop-color="#0f0"/></radialGradient>` +
-        `${open(size)}<rect width="${size}" height="${size}" fill="#0f0"/>` +
-        `<circle cx="${middle}" cy="${middle}" r="${round(size * Math.SQRT1_2)}" fill="url(#${id}-dot)"/></pattern>`);
+    return (`<radialGradient id="${id}-dot"><stop style="stop-color:rgb(0,${channel(0)},0)"/><stop offset="1" style="stop-color:#0f0"/></radialGradient>` +
+        `${open(size)}<rect width="${size}" height="${size}" ${paint('#0f0')}/>` +
+        `<circle cx="${middle}" cy="${middle}" r="${round(size * Math.SQRT1_2)}" ${paint(`url(#${id}-dot)`)}/></pattern>`);
 }
 function rgb(hex) {
     const digits = /^#([\da-f]{3}|[\da-f]{6})$/i.exec(hex)?.[1];
@@ -50,12 +52,16 @@ export function dither(svg, options = {}) {
     if (background)
         rgb(background);
     const { x, y, width, height, picture, attributes } = readSvg(svg);
+    if (new RegExp(`\\sid\\s*=\\s*["']${id}(-light|-tile|-dot)?["']`).test(picture))
+        throw new Error(`The picture already has the id "${id}". Choose another one with the option "id"`);
     const { size = Math.max(width, height) / 100 } = options;
     const { soft = size / 10 } = options;
     positive('size', size);
     positive('soft', soft);
-    // Everything reaches one dot past the picture. Safari leaves a hairline at the border otherwise.
-    const area = `x="${round(x - size)}" y="${round(y - size)}" width="${round(width + 2 * size)}" height="${round(height + 2 * size)}"`;
+    // Everything reaches past the picture. Safari on the iPhone paints the last pixels of a filter
+    // wrong, and with a border of one dot a line of dots lit up where the picture was empty.
+    const border = size + Math.max(width, height) / 20;
+    const area = `x="${round(x - border)}" y="${round(y - border)}" width="${round(width + 2 * border)}" height="${round(height + 2 * border)}"`;
     const filter = (name, body) => `<filter id="${id}${name}" filterUnits="userSpaceOnUse" ${area} color-interpolation-filters="sRGB">${body}</filter>`;
     // 1. The picture becomes light: brightness goes into red, green stays free for the pattern.
     const sign = (invert ? -1 : 1) * (1 - FLOOR);
@@ -77,8 +83,8 @@ export function dither(svg, options = {}) {
     return [
         `<svg xmlns="http://www.w3.org/2000/svg" ${attributes}viewBox="${x} ${y} ${width} ${height}">`,
         `<defs>${tile(pattern, size, id)}${filter('-light', toLight)}${filter('', `${compare.join('')}<feMerge>${stack}</feMerge>`)}</defs>`,
-        background ? `<rect ${area} fill="${background}"/>` : '',
-        `<g filter="url(#${id})"><rect ${area} fill="rgb(${channel(0)},0,0)"/><g filter="url(#${id}-light)">${picture}</g>`,
-        `<rect ${area} fill="url(#${id}-tile)" style="mix-blend-mode:screen"/></g></svg>\n`
+        background ? `<rect ${area} ${paint(background)}/>` : '',
+        `<g filter="url(#${id})"><rect ${area} ${paint(`rgb(${channel(0)},0,0)`)}/><g filter="url(#${id}-light)">${picture}</g>`,
+        `<g style="mix-blend-mode:screen"><rect ${area} ${paint(`url(#${id}-tile)`)}/></g></g></svg>\n`
     ].join('');
 }

@@ -2,9 +2,9 @@
 @font-face { font-family: Pixel; src: url(fonts/GeistPixel-Square.woff2) format("woff2"); font-display: swap }
 @font-face { font-family: Mono; src: url(fonts/GeistMono.woff2) format("woff2"); font-display: swap }
 
-:root { --paper: #000; --text: #fff; --quiet: #9a9a9a; --line: #262626; --press: #161616; --word: #f2ff00; --word-back: transparent; --side: 40px }
+:root { --paper: #000; --text: #fff; --quiet: #9a9a9a; --line: #262626; --press: #161616; --word: #f2ff00; --word-back: transparent; --pull: -.07em; --side: 40px }
 @media (prefers-color-scheme: light) {
-  :root { --paper: #fff; --text: #0a0a0a; --quiet: #5f5f5f; --line: #dedede; --press: #f2f2f2; --word: #0a0a0a; --word-back: #f2ff00 }
+  :root { --paper: #fff; --text: #0a0a0a; --quiet: #5f5f5f; --line: #dedede; --press: #f2f2f2; --word: #0a0a0a; --word-back: #f2ff00; --pull: 0 }
 }
 
 * { box-sizing: border-box; margin: 0 }
@@ -20,7 +20,7 @@ h1, h2 { font-weight: 500; letter-spacing: -.058em; line-height: .96; text-wrap:
 h1 { font-size: clamp(50px, 7.6vw, 120px) }
 h2 { font-size: clamp(42px, 5.6vw, 88px) }
 h3, dt { font-size: 24px; font-weight: 500; letter-spacing: -.035em; line-height: 1.2 }
-em { font: 400 1em/.8 Pixel, monospace; letter-spacing: -.05em; color: var(--word); background: linear-gradient(var(--word-back) 0 0) no-repeat 0 60%/100% .88em; padding: .1em .07em; margin: 0 -.07em; white-space: nowrap }
+em { font: 400 1em/.8 Pixel, monospace; letter-spacing: -.05em; color: var(--word); background: linear-gradient(var(--word-back) 0 0) no-repeat 0 60%/100% .88em; padding: .1em .07em; margin: 0 var(--pull); white-space: nowrap }
 
 header { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; min-height: 76px }
 header a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none }
@@ -31,7 +31,7 @@ nav a:hover { text-decoration: underline; text-decoration-thickness: 1px }
 .hero { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); min-height: min(800px, calc(100svh - 76px)) }
 .words { align-self: end; padding: 40px 0 56px; position: relative; z-index: 1 }
 .words p { margin-top: 30px; max-width: 27em; font-size: 22px; line-height: 1.36; letter-spacing: -.02em; color: var(--quiet) }
-.face { align-self: end; justify-self: end; width: calc(100% + var(--side)); margin-right: calc(-1 * var(--side)); background: #000 }
+.face { align-self: end; justify-self: end; width: calc(100% + var(--side)); margin-right: calc(-1 * var(--side)) }
 .face img, .face svg { display: block; width: 100%; height: auto }
 
 section + section { margin-top: 168px }
@@ -40,7 +40,7 @@ section + section { margin-top: 168px }
 .top p { font-size: 22px; line-height: 1.36; letter-spacing: -.02em; max-width: 25em }
 figure { margin-top: 48px }
 .film { position: relative; overflow: hidden; background: #0a0a0a; border-radius: 14px; aspect-ratio: 1280 / 800; box-shadow: 0 0 0 1px var(--line) }
-.film > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.film > *, .film img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
 .dots { display: none }
 .ready .dots { display: block; -webkit-mask: linear-gradient(100deg, #0000 40%, #000 60%) 100% 0 / 300% 100%; mask: linear-gradient(100deg, #0000 40%, #000 60%) 100% 0 / 300% 100%; transition: mask-position 1.8s cubic-bezier(.6, 0, .2, 1), -webkit-mask-position 1.8s cubic-bezier(.6, 0, .2, 1) }
 .ready.seen .dots { -webkit-mask-position: 0 0; mask-position: 0 0 }
@@ -49,7 +49,9 @@ figcaption span { display: inline-flex; align-items: center; gap: 24px; min-heig
 figcaption a, .links a { color: var(--text) }
 figcaption a { display: inline-flex; align-items: center; min-height: 44px }
 button { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0; min-height: 44px; cursor: pointer }
-button:hover { color: var(--text) }
+.pill { min-height: 32px; min-width: 76px; padding: 0 14px; position: relative; color: var(--text); border: 1px solid var(--line); border-radius: 16px }
+.pill::after { content: ''; position: absolute; inset: -7px 0 }
+.pill:hover { background: var(--press) }
 
 .parts { list-style: none; padding: 0; margin-top: 56px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px }
 .parts p { margin-top: 8px; color: var(--quiet) }
@@ -62,10 +64,12 @@ dt { font-size: clamp(30px, 3vw, 44px); letter-spacing: -.05em; line-height: 1.0
 dd { max-width: 29em; font-size: 20px; line-height: 1.4; letter-spacing: -.018em }
 
 .tool { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 72px; align-items: center }
-.ball { background: #000; aspect-ratio: 1 }
+.ball { aspect-ratio: 1 }
 .ball img { width: 100%; height: 100% }
 .about p { margin-top: 28px; max-width: 29em; font-size: 20px; line-height: 1.42; letter-spacing: -.018em }
 .about .line { font: 400 clamp(17px, 1.7vw, 24px)/1.4 Mono, ui-monospace, monospace; letter-spacing: -.02em }
+.cue { font: 400 15px/1.4 Inter, system-ui, sans-serif; letter-spacing: -.01em; color: var(--quiet); margin-left: 14px; white-space: nowrap }
+.links a + a { margin-left: 24px }
 .line [role=slider] { display: inline-block; padding: 6px 4px; margin: -6px -2px; color: var(--text); cursor: ew-resize; touch-action: pan-y; border-radius: 4px; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--quiet); text-underline-offset: .3em; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none }
 .line [role=slider]:hover, .line .held { background: var(--press) }
 
@@ -85,23 +89,22 @@ footer { display: flex; align-items: center; min-height: 72px; margin-top: 120px
   html { font-size: 17px }
   header { min-height: 60px }
   nav { gap: 18px; font-size: 16px }
-  nav .write { display: none }
+  nav .x { display: none }
   .hero, .top, .tool, dl div { grid-template-columns: minmax(0, 1fr) }
   .hero { margin-top: 0 }
   .words { padding: 28px 0 32px }
   .words p, .top p { font-size: 19px; margin-top: 20px }
   .top { gap: 0 }
   .face { width: calc(100% + 2 * var(--side)); margin: 0 calc(-1 * var(--side)) }
-  figure { margin: 32px calc(-1 * var(--side)) 0 }
-  .film { border-radius: 0; aspect-ratio: 5 / 4 }
-  .film > * { object-position: 0 }
-  figcaption { padding: 0 var(--side) }
+  figure { margin-top: 32px }
+  .film { aspect-ratio: 390 / 700; width: min(78%, 330px); margin: auto; border-radius: 26px }
+  figcaption { margin-top: 16px }
   .parts { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 32px }
   dl { margin-top: 40px }
   dl div { padding: 24px 0 }
   dd, .about p { font-size: 18px }
   .tool { gap: 32px }
-  .ball { margin: 0 calc(-1 * var(--side)) }
+  .cue { display: block; margin: 6px 0 0 }
   footer { margin-top: 88px }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } * { transition: none !important } }

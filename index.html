@@ -15,7 +15,7 @@
   <a class="name" href="#top">Juan</a>
   <nav>
     <a href="https://github.com/juansbiz">GitHub</a>
-    <a href="https://x.com/juansbiz">X</a>
+    <a class="x" href="https://x.com/juansbiz">X</a>
     <a href="https://linkedin.com/in/juansbiz">LinkedIn</a>
     <a class="write" href="mailto:juan@hificopy.com">Write to me</a>
   </nav>
@@ -28,8 +28,10 @@
       <p>It's called Axolop: your store, ad tracking and email marketing in one app. I'm a product engineer in Tampa.</p>
     </div>
     <picture class="face" id="face">
-      <source media="(prefers-reduced-motion: reduce)" srcset="pictures/juan-still.svg">
-      <img src="pictures/juan.svg" width="640" height="640" alt="Juan's portrait in yellow dots, with a light that moves over it">
+      <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="pictures/juan-light-still.svg">
+      <source media="(prefers-reduced-motion: reduce)" srcset="pictures/juan-dark-still.svg">
+      <source media="(prefers-color-scheme: light)" srcset="pictures/juan-light.svg">
+      <img src="pictures/juan-dark.svg" width="640" height="640" alt="Juan's portrait in dots, with a light that moves over it">
     </picture>
   </section>
 
@@ -40,12 +42,19 @@
     </div>
     <figure>
       <div class="film" id="film">
-        <video src="pictures/axolop.mp4" poster="pictures/axolop.webp" width="1280" height="800" muted loop playsinline preload="metadata" aria-label="The front page of axolop.com"></video>
-        <img class="dots" src="pictures/axolop-dots.svg" alt="">
+        <picture>
+          <source media="(max-width: 640px)" srcset="pictures/axolop-phone.webp">
+          <img src="pictures/axolop.webp" width="1280" height="800" alt="The front page of axolop.com: Launch your eCom brand with us">
+        </picture>
+        <video muted loop playsinline preload="none" aria-hidden="true"></video>
+        <picture class="dots">
+          <source media="(max-width: 640px)" srcset="pictures/axolop-phone-dots.svg">
+          <img src="pictures/axolop-dots.svg" alt="">
+        </picture>
       </div>
       <figcaption>
         <span>axolop.com, filmed on December 29, 2026</span>
-        <span><button id="pause" hidden>Pause</button><a href="https://axolop.com/">Open axolop.com</a></span>
+        <span><button class="pill" id="pause" hidden>Pause</button><a href="https://axolop.com/">Open axolop.com</a></span>
       </figcaption>
     </figure>
     <ul class="parts">
@@ -59,9 +68,9 @@
   <section class="work">
     <h2>AI agents write most of the code. I decide the rest.</h2>
     <dl>
-      <div><dt>What gets built</dt><dd>Before anything starts, I answer the hard questions: who needs it, what stays out, and how we'll know it works.</dd></div>
-      <div><dt>How it looks</dt><dd>I choose from real drawings, and most of them get a no. For Axolop's new look, I threw out the whole first round.</dd></div>
-      <div><dt>What ships</dt><dd>Every change goes through tests and a separate review. Nothing reaches customers until I press the button.</dd></div>
+      <div><dt>What gets built</dt><dd>Before agents write code, there is a short spec: what it's for, what stays out, and how we'll know it works. Those calls are mine.</dd></div>
+      <div><dt>How it looks</dt><dd>I judge what's on the screen, and most first versions get a no. I scrapped the first round of Axolop's new look because the type was wrong.</dd></div>
+      <div><dt>What ships</dt><dd>Every change goes through tests and a separate review. A release goes out when I approve it, not before.</dd></div>
     </dl>
   </section>
 
@@ -69,9 +78,10 @@
     <div class="ball" id="ball"><img src="pictures/orb.svg" alt=""></div>
     <div class="about">
       <h2>The dots are a <em>tool.</em></h2>
-      <p>I wanted my GitHub page to move, but a README allows no scripts. So the dots are made by the picture itself, with a filter. Now it's a small library that does this to any SVG, my face included.</p>
-      <p class="line" id="line">dither(ball, { size: 9 })</p>
-      <p class="links"><a href="https://github.com/juansbiz/svg-dither">svg-dither on GitHub</a></p>
+      <p>I wanted my GitHub page to move, but a README allows no scripts. So the dots are made by the picture itself, with a filter. Now it's a small library that does this to any SVG.</p>
+      <p>Its tests let Chrome, Firefox and Safari's engine paint the dots and measure them. That's how I found out that Safari's engine rounds dark colors so roughly that the faintest dots vanished. Now they don't.</p>
+      <p class="line"><span id="line">dither(ball, { size: 9 })</span> <span class="cue" id="cue" hidden>Drag the number</span></p>
+      <p class="links"><a href="https://juansbiz.github.io/svg-dither/">Play with svg-dither</a> <a href="https://github.com/juansbiz/svg-dither">Read the code</a></p>
     </div>
   </section>
 

@@ -3,15 +3,17 @@ import { dither } from './svg-dither.js';
 
 const $ = (/** @type {string} */ id) => /** @type {HTMLElement} */ (document.getElementById(id));
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const light = matchMedia('(prefers-color-scheme: light)');
 
 // The light on the portrait follows the mouse. Without one, it wanders by itself.
 
 if (!calm && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  const drawing = await fetch('pictures/juan.svg').then((answer) => answer.text());
-  addEventListener('pointermove', () => {
+  addEventListener('pointermove', async () => {
     const face = $('face');
     const label = face.querySelector('img')?.alt ?? '';
+    const drawing = await fetch(`pictures/juan-${light.matches ? 'light' : 'dark'}.svg`).then((answer) => answer.text());
     face.innerHTML = drawing;
+    light.addEventListener('change', () => location.reload(), { once: true });
     const svg = /** @type {SVGSVGElement} */ (face.firstElementChild);
     svg.setAttribute('role', 'img');
     svg.setAttribute('aria-label', label);
@@ -46,6 +48,7 @@ const video = /** @type {HTMLVideoElement} */ (film.querySelector('video'));
 const pause = $('pause');
 if (!calm) {
   let stopped = false;
+  video.src = `pictures/axolop${matchMedia('(max-width: 640px)').matches ? '-phone' : ''}.mp4`;
   film.classList.add('ready');
   pause.hidden = false;
   pause.onclick = () => {
@@ -74,8 +77,8 @@ async function draw() {
   slider.setAttribute('aria-valuenow', `${size}`);
   const moving = calm ? ball.replace(/<animateTransform[^>]*>/, '') : ball.replace('dur="12s"', `begin="-${((performance.now() - began) / 1000).toFixed(2)}s" dur="12s"`);
   const image = new Image();
-  image.alt = 'A ball in yellow dots, with a light that goes around it';
-  image.src = `data:image/svg+xml,${encodeURIComponent(dither(moving, { size, colors: ['#4a4d00', '#f2ff00', '#ffffc4'] }))}`;
+  image.alt = 'A ball in dots, with a light that goes around it';
+  image.src = `data:image/svg+xml,${encodeURIComponent(dither(moving, light.matches ? { size, colors: ['#f2ff00', '#101010'], invert: true } : { size, colors: ['#4a4d00', '#f2ff00', '#ffffc4'] }))}`;
   await image.decode();
   if (wanted === size) $('ball').replaceChildren(image);
 }
@@ -84,6 +87,7 @@ const set = (/** @type {number} */ value) => {
   const next = Math.min(range.max, Math.max(range.min, value));
   if (next === size) return;
   size = next;
+  $('cue').hidden = true;
   draw();
 };
 for (const [name, value] of Object.entries({ role: 'slider', tabindex: '0', 'aria-label': 'Distance between the dots', 'aria-valuemin': `${range.min}`, 'aria-valuemax': `${range.max}`, title: 'Drag me' })) slider.setAttribute(name, value);
@@ -106,4 +110,6 @@ slider.onkeydown = (event) => {
   set(size + move);
 };
 $('line').replaceChildren('dither(ball, { size: ', slider, ' })');
+$('cue').hidden = false;
+light.addEventListener('change', draw);
 draw();
