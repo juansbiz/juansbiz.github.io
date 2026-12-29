@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juan, product engineer</title>
+<meta name="description" content="I'm Juan, a product engineer in Tampa. I'm building Axolop: your store, ad tracking and email marketing in one app.">
+<meta name="color-scheme" content="dark light">
+<link rel="preload" href="fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<header>
+  <a class="name" href="#top">Juan</a>
+  <nav>
+    <a href="https://github.com/juansbiz">GitHub</a>
+    <a href="https://x.com/juansbiz">X</a>
+    <a href="https://linkedin.com/in/juansbiz">LinkedIn</a>
+    <a class="write" href="mailto:juan@hificopy.com">Write to me</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="words">
+      <h1>I'm Juan. I build the app behind your <em>store.</em></h1>
+      <p>It's called Axolop: your store, ad tracking and email marketing in one app. I'm a product engineer in Tampa.</p>
+    </div>
+    <picture class="face" id="face">
+      <source media="(prefers-reduced-motion: reduce)" srcset="pictures/juan-still.svg">
+      <img src="pictures/juan.svg" width="640" height="640" alt="Juan's portrait in yellow dots, with a light that moves over it">
+    </picture>
+  </section>
+
+  <section class="axolop">
+    <div class="top">
+      <h2>Axolop</h2>
+      <p>One place to build the store, see which ad made a sale, and write to the people who bought. It opens soon.</p>
+    </div>
+    <figure>
+      <div class="film" id="film">
+        <video src="pictures/axolop.mp4" poster="pictures/axolop.webp" width="1280" height="800" muted loop playsinline preload="metadata" aria-label="The front page of axolop.com"></video>
+        <img class="dots" src="pictures/axolop-dots.svg" alt="">
+      </div>
+      <figcaption>
+        <span>axolop.com, filmed on December 29, 2026</span>
+        <span><button id="pause" hidden>Pause</button><a href="https://axolop.com/">Open axolop.com</a></span>
+      </figcaption>
+    </figure>
+    <ul class="parts">
+      <li><h3>The store</h3><p>You'll design on the live page, the way you would in Figma. Products, orders and customers will sit in the same app.</p></li>
+      <li><h3>The ads</h3><p>Tracking will be part of the store, so every sale leads back to the ad that made it.</p></li>
+      <li><h3>The email</h3><p>It will know who bought what, because it lives next to the orders.</p></li>
+      <li><h3>The code</h3><p>React and TypeScript, in the customer's own repo. They'll be able to take it anywhere.</p></li>
+    </ul>
+  </section>
+
+  <section class="work">
+    <h2>AI agents write most of the code. I decide the rest.</h2>
+    <dl>
+      <div><dt>What gets built</dt><dd>Before anything starts, I answer the hard questions: who needs it, what stays out, and how we'll know it works.</dd></div>
+      <div><dt>How it looks</dt><dd>I choose from real drawings, and most of them get a no. For Axolop's new look, I threw out the whole first round.</dd></div>
+      <div><dt>What ships</dt><dd>Every change goes through tests and a separate review. Nothing reaches customers until I press the button.</dd></div>
+    </dl>
+  </section>
+
+  <section class="tool">
+    <div class="ball" id="ball"><img src="pictures/orb.svg" alt=""></div>
+    <div class="about">
+      <h2>The dots are a <em>tool.</em></h2>
+      <p>I wanted my GitHub page to move, but a README allows no scripts. So the dots are made by the picture itself, with a filter. Now it's a small library that does this to any SVG, my face included.</p>
+      <p class="line" id="line">dither(ball, { size: 9 })</p>
+      <p class="links"><a href="https://github.com/juansbiz/svg-dither">svg-dither on GitHub</a></p>
+    </div>
+  </section>
+
+  <section class="end">
+    <h2>Write to me.</h2>
+    <p><a href="mailto:juan@hificopy.com">juan@hificopy.com</a></p>
+    <p><a href="https://linkedin.com/in/juansbiz">LinkedIn</a></p>
+  </section>
+</main>
+
+<footer><p>Axolop is a DBA of HIFICOPY LLC.</p></footer>
+</body>
+</html>
